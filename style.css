@@ -782,3 +782,24 @@ html, body {
     transition-duration: .01s !important;
   }
 }
+
+/* ═════════ PROVA: SOLO KABEL (?font=kabel) ═════════ */
+html.kabel {
+  --serif: "Kabel", "Futura", sans-serif;
+  --mano: "Kabel", "Futura", sans-serif;
+  --sans: "Kabel", "Futura", sans-serif;
+}
+.kabel .cop-titolo {
+  font-weight: 900;
+  font-size: clamp(44px, 12.5vw, 72px);
+  letter-spacing: -.01em;
+}
+.kabel .cop-firma { font-weight: 400; font-size: clamp(15px, 4.2vw, 19px); letter-spacing: .02em; }
+.kabel .saluto {
+  font-weight: 400;
+  font-size: clamp(17px, 4.6vw, 22px);
+  letter-spacing: .02em;
+}
+.kabel .titolo { font-weight: 900; font-size: clamp(24px, 6.5vw, 42px); letter-spacing: -.01em; }
+.kabel .messaggio { font-size: clamp(15px, 4vw, 17px); }
+.kabel .retro-firma { font-weight: 900; font-size: 28px; }
