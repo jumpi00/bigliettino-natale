@@ -17,7 +17,7 @@ window.BIGLIETTO = {
   // Ogni chiave è legata a una casella: si crea su web3forms.com inserendo la mail.
   // Una mail parte per ogni chiave. Senza chiavi la scelta viene solo simulata.
   chiaviWeb3Forms: [
-    "",   // Giampi
+    "33bed621-48a0-493e-bd65-eef64ec42de4",   // Giampi
     "",   // Ele (facoltativa)
   ],
   emailMittente: "giampaolozirone@gmail.com",   // solo per il link "mandatela via mail" se l'invio fallisce
