@@ -140,7 +140,7 @@
   });
 
   // ── Richiudi ───────────────────────────────────────────
-  $("#richiudi").addEventListener("click", () => {
+  $("#richiudi")?.addEventListener("click", () => {
     aperto = false;
     E.svuota();
     biglietto.dataset.stato = "chiuso";
