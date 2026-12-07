@@ -125,8 +125,6 @@
     interno.inert = false;
     copertina.setAttribute("aria-expanded", "true");
     carosello.scrollLeft = 0;
-    // dopo il "respiro" della greca, le lucine iniziano ad accendersi a caso
-    setTimeout(() => Greca.accendiLuci($("#greca")), 1700);
   }
 
   E.monta($("#scoppio"));
