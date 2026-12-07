@@ -13,11 +13,14 @@ window.BIGLIETTO = {
   // Si può provare al volo aggiungendo all'indirizzo ?apertura=fiocco
   apertura: "neve",
 
-  // Mail a chi fa il regalo, via FormSubmit (formsubmit.co, gratis, senza account).
-  // Lascia vuoto per la modalità prova: la scelta viene solo simulata.
-  // La prima scelta reale manda a questo indirizzo una mail di attivazione da confermare.
-  emailMittente: "giampaolozirone@gmail.com",
-  emailCopia: "eleonorazirone@gmail.com",   // riceve la stessa mail in copia
+  // Mail a chi fa il regalo, via Web3Forms (web3forms.com, gratis).
+  // Ogni chiave è legata a una casella: si crea su web3forms.com inserendo la mail.
+  // Una mail parte per ogni chiave. Senza chiavi la scelta viene solo simulata.
+  chiaviWeb3Forms: [
+    "",   // Giampi
+    "",   // Ele (facoltativa)
+  ],
+  emailMittente: "giampaolozirone@gmail.com",   // solo per il link "mandatela via mail" se l'invio fallisce
   // Con ?prova=1 nell'indirizzo la mail NON parte mai.
 
   regali: [

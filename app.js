@@ -220,29 +220,31 @@
   });
 
   async function inviaMail(regalo) {
+    const chiavi = (C.chiaviWeb3Forms || []).filter(Boolean);
     const dati = {
-      _subject: `🎁 ${C.destinatario} hanno scelto: ${regalo.nome}`,
-      _template: "table",
-      _captcha: "false",
+      subject: `🎁 ${C.destinatario} hanno scelto: ${regalo.nome}`,
+      from_name: "Bigliettino di Natale",
       Destinatario: C.destinatario,
       Regalo: `${regalo.nome} (${regalo.variante})`,
       Link: regalo.link,
       Data: new Date().toLocaleString("it-IT")
     };
-    if (C.emailCopia) dati._cc = C.emailCopia;
-    if (!C.emailMittente || prova) {
+    if (!chiavi.length || prova) {
       console.info("[prova] mail non inviata:", dati);
       await new Promise((r) => setTimeout(r, 700));
       return;
     }
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(C.emailMittente)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(dati)
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json().catch(() => ({}));
-    if (json.success === "false" || json.success === false) throw new Error(json.message || "Invio fallito");
+    // una mail per ogni chiave (Giampi, Ele): basta che ne arrivi una
+    const esiti = await Promise.allSettled(chiavi.map(async (access_key) => {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key, ...dati })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+    }));
+    if (!esiti.some((e) => e.status === "fulfilled")) throw esiti[0].reason;
   }
 
   function mostraFatto(regalo) {
