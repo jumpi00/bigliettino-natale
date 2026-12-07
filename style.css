@@ -755,10 +755,7 @@ html, body {
   overscroll-behavior: none;
 }
 .foglio[open] {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
+  display: block;
   animation: velo .35s ease both;
 }
 .foglio::backdrop { background: transparent; }
@@ -774,11 +771,16 @@ html, body {
 @keyframes velo-via { to { background-color: rgba(43, 20, 18, 0); } }
 
 .foglio-box {
+  /* ancorato al bordo basso dello schermo, senza dipendere dal flex del dialog (Safari) */
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
   max-width: 520px;
-  max-height: 100%;
+  max-height: calc(100% - 16px);
   overflow-y: auto;
-  margin: 0;
+  margin: 0 auto;
   background: var(--carta);
   border-radius: 18px 18px 0 0;
   padding: 24px 20px calc(20px + var(--sotto));

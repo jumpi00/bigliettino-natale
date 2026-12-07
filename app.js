@@ -178,6 +178,10 @@
     btnOk.disabled = false;
     btnOk.textContent = "Sì, questa";
     dialog.showModal();
+    // Safari mette a fuoco un bottone e fa scorrere il foglio: lo riportiamo in cima
+    dialog.scrollTop = 0;
+    dialog.querySelector(".foglio-box").scrollTop = 0;
+    document.activeElement?.blur();
   });
 
   // chiusura animata: il foglio riscende prima di chiudersi
