@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a42b28">
   <title>Buon Natale</title>
-  <link rel="preload" as="font" type="font/woff2" href="font/monoline-script.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="font/cooper-black.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="font/handsome-bold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="font/chevin-extrabold.woff2" crossorigin>
   <link rel="stylesheet" href="font/font.css">
-  <script>if (new URLSearchParams(location.search).get("font") === "kabel") document.documentElement.classList.add("kabel");</script>
+  <script>{ const f = new URLSearchParams(location.search).get("font"); if (f === "kabel" || f === "cooper") document.documentElement.classList.add(f); }</script>
   <link rel="preload" as="image" href="img/copertina.jpg">
   <link rel="stylesheet" href="style.css">
 </head>

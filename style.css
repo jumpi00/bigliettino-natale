@@ -9,9 +9,9 @@
   --inchiostro-2: #6b5a50;
   --linea: #d9c9ab;
 
-  --serif: "Cooper", Georgia, serif;
-  --mano: "Monoline Script", "Snell Roundhand", cursive;
-  --sans: "Cooper", Georgia, serif;
+  --serif: "Chevin", system-ui, sans-serif;
+  --mano: "Handsome", "Snell Roundhand", cursive;
+  --sans: "Chevin", system-ui, sans-serif;
 
   --curva: cubic-bezier(.62, .04, .22, 1);
   --molla: cubic-bezier(.34, 1.56, .64, 1);
@@ -803,3 +803,18 @@ html.kabel {
 .kabel .titolo { font-weight: 900; font-size: clamp(24px, 6.5vw, 42px); letter-spacing: -.01em; }
 .kabel .messaggio { font-size: clamp(15px, 4vw, 17px); }
 .kabel .retro-firma { font-weight: 900; font-size: 28px; }
+
+/* ═════════ PROVA: COOPER + MONOLINE (?font=cooper) ═════════ */
+html.cooper {
+  --serif: "Cooper", Georgia, serif;
+  --mano: "Monoline Script", "Snell Roundhand", cursive;
+  --sans: "Cooper", Georgia, serif;
+}
+
+/* Handsome ha l'occhio piccolo: un po' più grande */
+html:not(.kabel):not(.cooper) .cop-titolo { font-size: clamp(54px, 15vw, 88px); }
+html:not(.kabel):not(.cooper) .saluto { font-size: clamp(28px, 7.6vw, 40px); }
+html:not(.kabel):not(.cooper) .cop-firma { font-weight: 500; letter-spacing: .02em; }
+@media (min-aspect-ratio: 3/5) {
+  html:not(.kabel):not(.cooper) .cop-titolo { font-size: clamp(46px, 10svh, 88px); }
+}

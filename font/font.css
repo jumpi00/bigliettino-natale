@@ -9,3 +9,9 @@
 @font-face { font-family: "Kabel"; src: url("kabel-book.woff2") format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Kabel"; src: url("kabel-heavy.woff2") format("woff2"); font-weight: 600 850; font-style: normal; font-display: swap; }
 @font-face { font-family: "Kabel"; src: url("kabel-black.woff2") format("woff2"); font-weight: 851 900; font-style: normal; font-display: swap; }
+
+/* Font principali: Handsome (scritte a mano) + Chevin (tutto il resto) */
+@font-face { font-family: "Handsome"; src: url("handsome-bold.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chevin"; src: url("chevin-medium.woff2") format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chevin"; src: url("chevin-demibold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chevin"; src: url("chevin-extrabold.woff2") format("woff2"); font-weight: 800 900; font-style: normal; font-display: swap; }
