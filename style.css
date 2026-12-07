@@ -488,7 +488,7 @@ html, body {
   text-align: center;
   font-family: var(--sans);
   font-weight: 500;
-  font-size: clamp(15px, 4.2vw, 19px);
+  font-size: clamp(20px, 5.8vw, 28px);
   letter-spacing: .02em;
   color: #f6e7c8;
   pointer-events: none;
