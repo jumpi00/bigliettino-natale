@@ -180,7 +180,15 @@
     dialog.showModal();
   });
 
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  // chiusura animata: il foglio riscende prima di chiudersi
+  function chiudiFoglio() {
+    if (!dialog.open || dialog.classList.contains("chiude")) return;
+    dialog.classList.add("chiude");
+    setTimeout(() => { dialog.close(); dialog.classList.remove("chiude"); }, ridottoMoto ? 0 : 280);
+  }
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) chiudiFoglio(); });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); chiudiFoglio(); });
+  dialog.querySelector('[value="annulla"]').addEventListener("click", (e) => { e.preventDefault(); chiudiFoglio(); });
 
   btnOk.addEventListener("click", async () => {
     if (!inScelta) return;
@@ -190,7 +198,7 @@
     try {
       await inviaMail(inScelta);
       salva(inScelta.id);
-      dialog.close();
+      chiudiFoglio();
       mostraFatto(inScelta);
       festa();
     } catch (err) {

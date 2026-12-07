@@ -25,7 +25,7 @@ window.BIGLIETTO = {
       id: "vertuo-pop",
       nome: "Nespresso Vertuo Pop",
       variante: "Giallo mango",
-      foto: "img/vertuo-pop.jpg",
+      foto: "img/vertuo-pop.webp",
       // TODO: link definitivo del prodotto
       link: "https://www.nespresso.com/it/it/search?q=vertuo%20pop"
     },
@@ -33,7 +33,7 @@ window.BIGLIETTO = {
       id: "inissia",
       nome: "De'Longhi Nespresso Inissia",
       variante: "Crema",
-      foto: "img/inissia.jpg",
+      foto: "img/inissia.webp",
       // TODO: link definitivo del prodotto
       link: "https://www.amazon.it/s?k=De%27Longhi+Nespresso+Inissia+crema"
     }

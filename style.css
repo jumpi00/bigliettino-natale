@@ -64,19 +64,10 @@ html, body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--rosso-copertina);
+  background: var(--cartoncino), var(--rosso-copertina);
+  background-blend-mode: soft-light, normal;
 }
-/* grana uniforme sopra rosso e illustrazione */
-.fronte::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--cartoncino);
-  background-size: 256px 256px;
-  mix-blend-mode: soft-light;
-  opacity: .85;
-  pointer-events: none;
-}
+
 
 .fronte img {
   position: absolute;
@@ -540,7 +531,6 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -713,7 +703,6 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 .fatto-testi { padding: 14px calc(var(--gs, .55) * 95px + 4px) 0; }
 .fatto-nome {
@@ -757,13 +746,18 @@ html, body {
   background: transparent;
   color: var(--inchiostro);
 }
-.foglio::backdrop {
-  background: rgba(43, 20, 18, .5);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+.foglio::backdrop { background: rgba(43, 20, 18, .5); }
+.foglio[open]::backdrop { animation: velo .35s ease both; }
+.foglio[open] .foglio-box {
+  animation: sale .5s cubic-bezier(.2, .85, .25, 1) both;
+  will-change: transform;
 }
-.foglio[open] .foglio-box { animation: sale .45s var(--curva) both; }
-@keyframes sale { from { transform: translateY(100%); } }
+.foglio.chiude::backdrop { animation: velo-via .28s ease both; }
+.foglio.chiude .foglio-box { animation: scende .28s cubic-bezier(.4, 0, .9, .6) both; }
+@keyframes sale { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes scende { from { transform: none; } to { transform: translateY(105%); } }
+@keyframes velo { from { opacity: 0; } }
+@keyframes velo-via { to { opacity: 0; } }
 
 .foglio-box {
   margin: 0;
@@ -777,7 +771,6 @@ html, body {
   width: 120px;
   height: 120px;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 .foglio-titolo {
   margin: 8px 0 0;
@@ -811,7 +804,9 @@ html, body {
 @media (min-width: 600px) {
   .foglio { margin: auto; }
   .foglio-box { border-radius: 18px; }
-  .foglio[open] .foglio-box { animation-name: compari; }
+  .foglio[open] .foglio-box { animation: compari .4s ease both; }
+  .foglio.chiude .foglio-box { animation: sparisci .25s ease both; }
+  @keyframes sparisci { to { opacity: 0; transform: translateY(6px); } }
 }
 
 /* ═════════ ACCESSIBILITÀ ═════════ */
