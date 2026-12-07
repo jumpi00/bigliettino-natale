@@ -14,11 +14,13 @@ H, W = forza.shape
 big = Image.fromarray((forza*255).astype(np.uint8)).resize((W*K, H*K), Image.BICUBIC)
 big = big.filter(ImageFilter.GaussianBlur(1.2))
 M = np.asarray(big) > 120
+M = np.load('M_uniforme.npy')   # linea a spessore costante (uniforma.py)
+Mo = M[K//2::K, K//2::K]
 
 def centro_col(x, y0, y1):
-    col = comp[y0:y1, x]; idx = np.where(col)[0] + y0; return float(idx.mean())
+    col = Mo[y0:y1, x]; idx = np.where(col)[0] + y0; return float(idx.mean())
 def centro_rig(y, x0, x1):
-    r = comp[y, x0:x1]; idx = np.where(r)[0] + x0; return float(idx.mean())
+    r = Mo[y, x0:x1]; idx = np.where(r)[0] + x0; return float(idx.mean())
 
 def traccia(x0, y0, x1, y1):
     """vettorializza il riquadro (coordinate originali) e ritorna il path in coordinate originali"""
