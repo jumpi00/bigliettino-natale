@@ -8,6 +8,9 @@
   --inchiostro: #2b2220;
   --inchiostro-2: #6b5a50;
   --linea: #d9c9ab;
+  /* cartoncino: texture ripetibile (img/carta.png, da strumenti/carta.py) */
+  --cartoncino: url("img/carta.png") 0 0 / 256px 256px repeat;
+  --carta-tex: url("img/carta.png") 0 0 / 256px 256px repeat, url("img/carta.png") 128px 77px / 256px 256px repeat, var(--carta);
 
   --serif: "Chevin", system-ui, sans-serif;
   --mano: "Handsome", "Snell Roundhand", cursive;
@@ -68,9 +71,10 @@ html, body {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--grana);
+  background: var(--cartoncino);
+  background-size: 256px 256px;
   mix-blend-mode: soft-light;
-  opacity: .35;
+  opacity: .85;
   pointer-events: none;
 }
 
@@ -91,15 +95,7 @@ html, body {
   max-width: none;
   -webkit-user-select: none;
   pointer-events: none;
-  /* bordi sfumati nel rosso pieno */
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%),
-    linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+  filter: drop-shadow(0 6px 14px rgba(60, 8, 6, .28));
 }
 
 /* scritte della copertina */
@@ -371,7 +367,8 @@ html, body {
 .interno {
   position: absolute;
   inset: 0;
-  background: var(--carta);
+  background: var(--carta-tex);
+  background-blend-mode: soft-light, soft-light, normal;
   z-index: 1;
 }
 
@@ -528,7 +525,8 @@ html, body {
   grid-template-rows: minmax(0, 1fr) auto;
   padding: 14px calc(var(--gs, .55) * 95px) 0;
   min-height: 0;
-  background: var(--carta); /* serve al multiply delle foto durante le animazioni */
+  background: var(--carta-tex); /* serve al multiply delle foto durante le animazioni */
+  background-blend-mode: soft-light, soft-light, normal;
 }
 
 .slide-foto {

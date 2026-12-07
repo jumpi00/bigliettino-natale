@@ -35,10 +35,11 @@
     const alto = testi.offsetTop + testi.offsetHeight + aria;
     const basso = firma.offsetTop - aria;
     const libero = Math.max(120, basso - alto);
-    // nel jpg il disegno occupa dal 6% al 94% dell'altezza: il resto è rosso pieno
-    const h = Math.min(libero / 0.88, (W * 1.18) / 0.8238, 900 / 0.8238);
+    // nell'immagine il disegno occupa dal 2,6% al 95,7% dell'altezza (il resto è trasparente)
+    const SU = 0.026, GIU = 0.957, R = 960 / 1166;
+    const h = Math.min(libero / (GIU - SU), (W * 1.12) / R, 1000);
     fronte.style.setProperty("--img-h", h + "px");
-    fronte.style.setProperty("--img-y", (alto + basso) / 2 + "px");
+    fronte.style.setProperty("--img-y", alto - SU * h + h / 2 + (libero - (GIU - SU) * h) / 2 + "px");
     fronte.classList.add("misurata");
   }
   misuraCopertina();
