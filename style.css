@@ -642,7 +642,7 @@ html, body {
   border-radius: 999px;
   min-height: 52px;
   padding: 0 24px;
-  font-size: 16px;
+  font-size: 18px; /* stessa misura per tutti i pulsanti */
   transition: transform .15s ease, background .2s ease;
 }
 .btn:active { transform: scale(.97); }
@@ -819,7 +819,7 @@ html, body {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.foglio-azioni .btn { padding: 0 12px; font-size: 15px; }
+.foglio-azioni .btn { padding: 0 12px; }
 
 
 
