@@ -737,29 +737,47 @@ html, body {
 
 /* ═════════ FOGLIO DI CONFERMA ═════════ */
 
+/* il dialog occupa tutto lo schermo (come .biglietto) e il foglio sta appoggiato in fondo:
+   così su Safari iOS non finisce sotto la barra e non serve scorrere */
 .foglio {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   border: 0;
   padding: 0;
-  margin: auto auto 0;
-  width: 100%;
-  max-width: 520px;
-  background: transparent;
+  background: rgba(43, 20, 18, .5);
   color: var(--inchiostro);
+  overflow: hidden;
+  overscroll-behavior: none;
 }
-.foglio::backdrop { background: rgba(43, 20, 18, .5); }
-.foglio[open]::backdrop { animation: velo .35s ease both; }
+.foglio[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  animation: velo .35s ease both;
+}
+.foglio::backdrop { background: transparent; }
+.foglio.chiude { animation: velo-via .28s ease both; }
 .foglio[open] .foglio-box {
   animation: sale .5s cubic-bezier(.2, .85, .25, 1) both;
   will-change: transform;
 }
-.foglio.chiude::backdrop { animation: velo-via .28s ease both; }
 .foglio.chiude .foglio-box { animation: scende .28s cubic-bezier(.4, 0, .9, .6) both; }
 @keyframes sale { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes scende { from { transform: none; } to { transform: translateY(105%); } }
-@keyframes velo { from { opacity: 0; } }
-@keyframes velo-via { to { opacity: 0; } }
+@keyframes velo { from { background-color: rgba(43, 20, 18, 0); } }
+@keyframes velo-via { to { background-color: rgba(43, 20, 18, 0); } }
 
 .foglio-box {
+  width: 100%;
+  max-width: 520px;
+  max-height: 100%;
+  overflow-y: auto;
   margin: 0;
   background: var(--carta);
   border-radius: 18px 18px 0 0;
@@ -801,13 +819,7 @@ html, body {
 }
 .foglio-azioni .btn { padding: 0 12px; font-size: 15px; }
 
-@media (min-width: 600px) {
-  .foglio { margin: auto; }
-  .foglio-box { border-radius: 18px; }
-  .foglio[open] .foglio-box { animation: compari .4s ease both; }
-  .foglio.chiude .foglio-box { animation: sparisci .25s ease both; }
-  @keyframes sparisci { to { opacity: 0; transform: translateY(6px); } }
-}
+
 
 /* ═════════ ACCESSIBILITÀ ═════════ */
 
