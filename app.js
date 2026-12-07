@@ -219,7 +219,7 @@
     $("#fatto-img").alt = regalo.nome;
     $("#fatto-foto").href = regalo.link;
     $("#fatto-nome").textContent = "";
-    $("#fatto-msg").textContent = `${C.mittente} hanno ricevuto la vostra scelta. Ora non vi resta che aspettare Natale.`;
+    $("#fatto-msg").textContent = `${C.mittente} hanno ricevuto la vostra scelta. Ora non vi resta che aspettare.`;
     vistaScelta.hidden = true;
     vistaFatto.hidden = false;
   }

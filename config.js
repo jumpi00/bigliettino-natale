@@ -6,8 +6,7 @@ window.BIGLIETTO = {
   desinenza: "a",                // "Cara" → "a", "Caro" → "o"
   mittente: "Giampi & Ele",      // chi fa il regalo
   messaggio:
-    "Quest’anno il regalo lo scegliete voi: due macchine per il caffè, " +
-    "per tante colazioni insieme. Guardatele con calma.",
+    "Quest’anno il regalo lo potete scegliere voi. Guardatele con calma.",
 
   // Animazione di apertura (confrontale tutte in aperture.html):
   // "pagina" | "fiocco" | "solleva" | "ante" | "polvere" | "neve" | "nevestelle" | "coriandoli"
