@@ -2,12 +2,12 @@
 //  Impostazioni del biglietto: cambia solo questo file.
 // ─────────────────────────────────────────────────────────────
 window.BIGLIETTO = {
-  destinatario: "Nome",          // chi riceve il regalo
+  destinatario: "Mamma e papà",  // chi riceve il regalo
   desinenza: "a",                // "Cara" → "a", "Caro" → "o"
-  mittente: "Giampaolo",         // chi fa il regalo
+  mittente: "Giampi & Ele",      // chi fa il regalo
   messaggio:
-    "quest'anno il regalo lo scegli tu. Dentro ci sono due macchine per il caffè: " +
-    "guardale con calma e dimmi quale ti piace di più. Al resto ci penso io.",
+    "Quest’anno il regalo lo scegliete voi: due macchine per il caffè, " +
+    "per tante colazioni insieme. Guardatele con calma.",
 
   // Animazione di apertura (confrontale tutte in aperture.html):
   // "pagina" | "fiocco" | "solleva" | "ante" | "polvere" | "neve" | "nevestelle" | "coriandoli"

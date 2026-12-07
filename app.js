@@ -42,10 +42,8 @@
         <span class="slide-lente" aria-hidden="true">${freccia}</span>
       </a>
       <div class="slide-info">
-        <h2 class="slide-nome">${r.nome}</h2>
-        <p class="slide-variante">${r.variante}</p>
         <a class="link-btn" href="${r.link}" target="_blank" rel="noopener">Scopri di più</a>
-        <button class="btn btn-primario" type="button" data-scegli="${r.id}">Scelgo questo</button>
+        <button class="btn btn-primario" type="button" data-scegli="${r.id}">Scegliamo questa</button>
       </div>
     </article>`).join("");
 
@@ -155,12 +153,12 @@
     inScelta = C.regali.find((r) => r.id === b.dataset.scegli);
     $("#conferma-img").src = inScelta.foto;
     $("#conferma-img").alt = inScelta.nome;
-    $("#conferma-titolo").textContent = inScelta.nome;
+    $("#conferma-titolo").textContent = "Scegliete questa?";
     $("#conferma-testo").textContent =
-      `Confermi la tua scelta? ${C.mittente} riceverà una mail con il regalo che hai scelto.`;
+      `${C.mittente} riceveranno una mail con il regalo che avete scelto.`;
     errore.hidden = true;
     btnOk.disabled = false;
-    btnOk.textContent = "Sì, scelgo questo";
+    btnOk.textContent = "Sì, questa";
     dialog.showModal();
   });
 
@@ -179,12 +177,12 @@
       festa();
     } catch (err) {
       console.error(err);
-      const corpo = encodeURIComponent(`Ho scelto: ${inScelta.nome} (${inScelta.variante})`);
+      const corpo = encodeURIComponent(`Abbiamo scelto: ${inScelta.nome} (${inScelta.variante})`);
       const mailto = C.emailMittente
-        ? `mailto:${C.emailMittente}?subject=${encodeURIComponent("Il mio regalo di Natale")}&body=${corpo}`
+        ? `mailto:${C.emailMittente}?subject=${encodeURIComponent("Il nostro regalo di Natale")}&body=${corpo}`
         : null;
-      errore.innerHTML = "Non sono riuscito a inviare la scelta. Riprova" +
-        (mailto ? `, oppure <a href="${mailto}">mandala via mail</a>.` : ".");
+      errore.innerHTML = "Non siamo riusciti a inviare la scelta. Riprovate" +
+        (mailto ? `, oppure <a href="${mailto}">mandatela via mail</a>.` : ".");
       errore.hidden = false;
       btnOk.disabled = false;
       btnOk.textContent = "Riprova";
@@ -193,7 +191,7 @@
 
   async function inviaMail(regalo) {
     const dati = {
-      _subject: `🎁 ${C.destinatario} ha scelto: ${regalo.nome}`,
+      _subject: `🎁 ${C.destinatario} hanno scelto: ${regalo.nome}`,
       _template: "table",
       _captcha: "false",
       Destinatario: C.destinatario,
@@ -220,8 +218,8 @@
     $("#fatto-img").src = regalo.foto;
     $("#fatto-img").alt = regalo.nome;
     $("#fatto-foto").href = regalo.link;
-    $("#fatto-nome").textContent = `${regalo.nome} · ${regalo.variante}`;
-    $("#fatto-msg").textContent = `${C.mittente} ha ricevuto la tua scelta. Ora non ti resta che aspettare.`;
+    $("#fatto-nome").textContent = "";
+    $("#fatto-msg").textContent = `${C.mittente} hanno ricevuto la vostra scelta. Ora non vi resta che aspettare Natale.`;
     vistaScelta.hidden = true;
     vistaFatto.hidden = false;
   }

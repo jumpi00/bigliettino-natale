@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#a42b28">
   <title>Buon Natale</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="font/monoline-script.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="font/cooper-black.woff2" crossorigin>
+  <link rel="stylesheet" href="font/font.css">
   <link rel="preload" as="image" href="img/copertina.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,21 +16,22 @@
   <main class="biglietto" data-stato="chiuso">
 
     <!-- ── Interno ───────────────────────────────────────── -->
-    <section class="interno" inert aria-label="Il tuo regalo">
+    <section class="interno" inert aria-label="Il vostro regalo">
       <svg class="greca" id="greca" aria-hidden="true"></svg>
 
       <!-- Vista scelta -->
       <div class="vista vista-scelta">
         <header class="testa">
-          <p class="saluto"><span data-testo="destinatario"></span>, per te&hellip;</p>
-          <h1 class="titolo">Scegli il tuo regalo</h1>
+          <p class="saluto"><span data-testo="destinatario"></span>,</p>
+          <h1 class="titolo">Scegliete il vostro regalo</h1>
+          <p class="messaggio" data-testo="messaggio"></p>
         </header>
 
         <div class="carosello" id="carosello" aria-roledescription="carosello"></div>
 
         <footer class="piede">
           <div class="punti" id="punti" role="tablist" aria-label="Regali"></div>
-          <p class="scorri" id="scorri">Scorri per vedere l'altro</p>
+          <p class="scorri" id="scorri">Scorrete per vedere l’altra</p>
         </footer>
       </div>
 
@@ -48,7 +49,7 @@
           <p class="fatto-msg" id="fatto-msg"></p>
         </div>
         <footer class="piede">
-          <button class="link-btn" id="cambia" type="button">Ho cambiato idea</button>
+          <button class="link-btn" id="cambia" type="button">Abbiamo cambiato idea</button>
         </footer>
       </div>
 
@@ -61,6 +62,10 @@
     <div class="copertina" id="copertina" role="button" tabindex="0" aria-label="Apri il biglietto">
       <div class="fronte">
         <img src="img/copertina.jpg" alt="Tre gatti decorano l'albero di Natale" draggable="false">
+        <div class="cop-testi">
+          <p class="cop-titolo">Buon Natale</p>
+          <p class="cop-firma">a mamma e papà, da Giampi &amp; Ele</p>
+        </div>
       </div>
       <p class="invito" id="invito" aria-hidden="true">
         <span class="invito-freccia"></span>
@@ -79,8 +84,8 @@
       <p class="foglio-testo" id="conferma-testo"></p>
       <p class="foglio-errore" id="conferma-errore" hidden></p>
       <div class="foglio-azioni">
-        <button class="btn btn-secondario" value="annulla" type="submit">Ci penso ancora</button>
-        <button class="btn btn-primario" id="conferma-ok" value="ok" type="button">Sì, scelgo questo</button>
+        <button class="btn btn-secondario" value="annulla" type="submit">Ci pensiamo</button>
+        <button class="btn btn-primario" id="conferma-ok" value="ok" type="button">Sì, questa</button>
       </div>
     </form>
   </dialog>

@@ -1,0 +1,6 @@
+/* Font del biglietto (sottoinsiemi woff2 da RightFont).
+   Cooper Italic non è usato: nel file originale le lettere accentate sono rotte. */
+@font-face { font-family: "Cooper"; src: url("cooper-regular.woff2") format("woff2"); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cooper"; src: url("cooper-bold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cooper"; src: url("cooper-black.woff2") format("woff2"); font-weight: 800 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Monoline Script"; src: url("monoline-script.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
