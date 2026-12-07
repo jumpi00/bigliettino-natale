@@ -16,7 +16,9 @@ window.BIGLIETTO = {
   // Mail a chi fa il regalo, via FormSubmit (formsubmit.co, gratis, senza account).
   // Lascia vuoto per la modalità prova: la scelta viene solo simulata.
   // La prima scelta reale manda a questo indirizzo una mail di attivazione da confermare.
-  emailMittente: "",
+  emailMittente: "giampaolozirone@gmail.com",
+  emailCopia: "eleonorazirone@gmail.com",   // riceve la stessa mail in copia
+  // Con ?prova=1 nell'indirizzo la mail NON parte mai.
 
   regali: [
     {

@@ -26,6 +26,25 @@
   $("#invito-testo").textContent = A[modo].invito;
   if (A[modo].freccia) $("#invito").dataset.freccia = A[modo].freccia;
 
+  // ── Copertina: il disegno non deve finire sotto le scritte ──
+  const fronte = $(".fronte");
+  function misuraCopertina() {
+    const testi = $(".cop-testi"), firma = $(".cop-da");
+    const H = fronte.clientHeight, W = fronte.clientWidth;
+    const aria = Math.min(28, H * 0.03);
+    const alto = testi.offsetTop + testi.offsetHeight + aria;
+    const basso = firma.offsetTop - aria;
+    const libero = Math.max(120, basso - alto);
+    // nel jpg il disegno occupa dal 6% al 94% dell'altezza: il resto è rosso pieno
+    const h = Math.min(libero / 0.88, (W * 1.18) / 0.8238, 900 / 0.8238);
+    fronte.style.setProperty("--img-h", h + "px");
+    fronte.style.setProperty("--img-y", (alto + basso) / 2 + "px");
+    fronte.classList.add("misurata");
+  }
+  misuraCopertina();
+  addEventListener("resize", misuraCopertina);
+  if (document.fonts) document.fonts.ready.then(misuraCopertina);
+
   // ── Testi dalla config ─────────────────────────────────
   document.querySelectorAll("[data-testo]").forEach((el) => {
     el.textContent = C[el.dataset.testo] ?? "";
@@ -197,7 +216,8 @@
       Link: regalo.link,
       Data: new Date().toLocaleString("it-IT")
     };
-    if (!C.emailMittente) {
+    if (C.emailCopia) dati._cc = C.emailCopia;
+    if (!C.emailMittente || prova) {
       console.info("[prova] mail non inviata:", dati);
       await new Promise((r) => setTimeout(r, 700));
       return;
