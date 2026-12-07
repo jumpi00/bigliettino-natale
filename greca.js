@@ -119,12 +119,109 @@
       orn.join("");
   }
 
+  // ── Greca ricalcata dall'illustrazione (greca-mano.js) ──
+  //  Angoli fissi; lungo i lati i pezzi si ripetono e si allungano appena
+  //  per chiudere esatti, con una leggera inclinazione che fa combaciare il filo.
+  let conta = 0;
+  function disegnaMano(svg, G) {
+    const w = svg.clientWidth, h = svg.clientHeight;
+    if (!w || !h) return;
+    const s = Math.min(0.78, Math.max(0.5, (w / G.W) * 1.08));
+    // i contenuti si tengono a distanza dalla greca in proporzione alla sua scala
+    (svg.parentElement || document.documentElement).style.setProperty("--gs", s.toFixed(3));
+    const A = G.angoli;
+    const ang = {
+      ss: { tx: 0, ty: 0 },
+      sd: { tx: w - G.W * s, ty: 0 },
+      gs: { tx: 0, ty: h - G.H * s },
+      gd: { tx: w - G.W * s, ty: h - G.H * s }
+    };
+    const mappa = (k, p) => [p[0] * s + ang[k].tx, p[1] * s + ang[k].ty];
+    const m = (a, b, c, d, e, f) => `matrix(${[a, b, c, d, e, f].map((v) => +v.toFixed(4)).join(" ")})`;
+    let pezzi = "";
+
+    for (const k in ang) pezzi += `<path transform="${m(s, 0, 0, s, ang[k].tx, ang[k].ty)}" d="${A[k].d}"/>`;
+
+    // sceglie quanti pezzi entrano e in che ordine (ciclico, partendo da "via")
+    const scegli = (unita, lungo, via, oriz) => {
+      const L = (u) => (oriz ? u.b[0] - u.a[0] : u.b[1] - u.a[1]);
+      const medio = unita.reduce((t, u) => t + L(u), 0) / unita.length * s;
+      const n = Math.max(lungo > medio * 0.5 ? 1 : 0, Math.round(lungo / medio));
+      const lista = [];
+      for (let i = 0; i < n; i++) lista.push(unita[(i + via) % unita.length]);
+      return { lista, tot: lista.reduce((t, u) => t + L(u), 0), L };
+    };
+    const punti = [];   // percorso per l'animazione di comparsa
+
+    const orizzontale = (unita, P0, P1, via) => {
+      const { lista, tot, L } = scegli(unita, P1[0] - P0[0], via, true);
+      let X = P0[0];
+      for (const u of lista) {
+        const Wt = (L(u) / tot) * (P1[0] - P0[0]);
+        const Xl = X, Xr = X + Wt;
+        const Yl = P0[1] + ((Xl - P0[0]) / (P1[0] - P0[0])) * (P1[1] - P0[1]);
+        const Yr = P0[1] + ((Xr - P0[0]) / (P1[0] - P0[0])) * (P1[1] - P0[1]);
+        const [xl, yl] = u.a, [xr, yr] = u.b;
+        const a = Wt / (xr - xl);
+        const k = ((Yr - Yl) - s * (yr - yl)) / (xr - xl);
+        pezzi += `<path transform="${m(a, k, 0, s, Xl - a * xl, Yl - s * yl - k * xl)}" d="${u.d}"/>`;
+        punti.push([Xr, Yr]);
+        X = Xr;
+      }
+    };
+    const verticale = (unita, P0, P1, via) => {
+      const { lista, tot, L } = scegli(unita, P1[1] - P0[1], via, false);
+      let Y = P0[1];
+      for (const u of lista) {
+        const Ht = (L(u) / tot) * (P1[1] - P0[1]);
+        const Ya = Y, Yb = Y + Ht;
+        const Xa = P0[0] + ((Ya - P0[1]) / (P1[1] - P0[1])) * (P1[0] - P0[0]);
+        const Xb = P0[0] + ((Yb - P0[1]) / (P1[1] - P0[1])) * (P1[0] - P0[0]);
+        const [xa, ya] = u.a, [xb, yb] = u.b;
+        const a = Ht / (yb - ya);
+        const k = ((Xb - Xa) - s * (xb - xa)) / (yb - ya);
+        pezzi += `<path transform="${m(s, 0, k, a, Xa - s * xa - k * ya, Ya - a * ya)}" d="${u.d}"/>`;
+        punti.push([Xb, Yb]);
+        Y = Yb;
+      }
+    };
+
+    // il percorso di comparsa gira in senso orario partendo dall'angolo in alto a sinistra
+    const c = (k) => mappa(k, k[1] === "s" ? [45, k[0] === "s" ? 65 : 970] : [680, k[0] === "s" ? 65 : 965]);
+    punti.push(c("ss"), mappa("ss", A.ss.h));
+    orizzontale(G.sopra, mappa("ss", A.ss.h), mappa("sd", A.sd.h), 0);
+    punti.push(c("sd"), mappa("sd", A.sd.v));
+    verticale(G.dx, mappa("sd", A.sd.v), mappa("gd", A.gd.v), 1);
+    punti.push(c("gd"));
+    const nSotto = punti.length;
+    orizzontale(G.sotto, mappa("gs", A.gs.h), mappa("gd", A.gd.h), 1);
+    // la fila di sotto è disegnata da sinistra a destra: per la comparsa la si percorre al contrario
+    const sotto = punti.splice(nSotto).reverse();
+    punti.push(mappa("gd", A.gd.h), ...sotto, mappa("gs", A.gs.h), c("gs"));
+    const nSx = punti.length;
+    verticale(G.sx, mappa("ss", A.ss.v), mappa("gs", A.gs.v), 2);
+    const sx = punti.splice(nSx).reverse();
+    punti.push(mappa("gs", A.gs.v), ...sx, mappa("ss", A.ss.v), c("ss"));
+
+    const id = "rivela-" + (++conta);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.innerHTML =
+      `<mask id="${id}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${w + 100}" height="${h + 100}">` +
+      `<path class="rivela" pathLength="1" fill="none" stroke="#fff" stroke-width="${(150 * s).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" d="${polilinea(punti)}"/></mask>` +
+      `<g class="mano" mask="url(#${id})" fill="currentColor" fill-rule="evenodd">${pezzi}</g>`;
+  }
+
+  function disegna(svg) {
+    if (window.GRECA_MANO) disegnaMano(svg, window.GRECA_MANO);
+    else disegnaGreca(svg);
+  }
+
   function montaGreca(svg) {
-    disegnaGreca(svg);
+    disegna(svg);
     let t;
-    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => disegnaGreca(svg), 80); }).observe(svg);
+    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => disegna(svg), 80); }).observe(svg);
   }
 
   window.Mano = { semi, tremolio, polilinea, stella, alberello };
-  window.Greca = { disegna: disegnaGreca, monta: montaGreca };
+  window.Greca = { disegna, monta: montaGreca };
 })();
