@@ -600,9 +600,12 @@ html, body {
 }
 .biglietto[data-stato="aperto"] .carosello.toccato .slide { animation: none; opacity: 1; }
 
+/* finché il biglietto non è aperto i testi restano nascosti, come greca e regali */
+.biglietto:not([data-stato="aperto"]) .testa,
+.biglietto:not([data-stato="aperto"]) .piede { opacity: 0; }
 .biglietto[data-stato="aperto"] .testa,
 .biglietto[data-stato="aperto"] .piede {
-  animation: compari .6s var(--curva) .25s both;
+  animation: compari 1s ease .45s both;  /* in sincronia con il "respiro" della greca */
 }
 .biglietto[data-stato="aperto"] .piede { animation-delay: 1.4s; }
 
