@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a42b28">
+  <title>Buon Natale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/copertina.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="biglietto" data-stato="chiuso">
+
+    <!-- ── Interno ───────────────────────────────────────── -->
+    <section class="interno" inert aria-label="Il tuo regalo">
+      <svg class="greca" id="greca" aria-hidden="true"></svg>
+
+      <!-- Vista scelta -->
+      <div class="vista vista-scelta">
+        <header class="testa">
+          <p class="saluto"><span data-testo="destinatario"></span>, per te&hellip;</p>
+          <h1 class="titolo">Scegli il tuo regalo</h1>
+        </header>
+
+        <div class="carosello" id="carosello" aria-roledescription="carosello"></div>
+
+        <footer class="piede">
+          <div class="punti" id="punti" role="tablist" aria-label="Regali"></div>
+          <p class="scorri" id="scorri">Scorri per vedere l'altro</p>
+        </footer>
+      </div>
+
+      <!-- Vista conferma -->
+      <div class="vista vista-fatto" hidden>
+        <header class="testa">
+          <p class="saluto">Fatto!</p>
+          <h1 class="titolo">Ottima scelta</h1>
+        </header>
+        <a class="fatto-foto" id="fatto-foto" target="_blank" rel="noopener">
+          <img id="fatto-img" alt="">
+        </a>
+        <div class="fatto-testi">
+          <p class="fatto-nome" id="fatto-nome"></p>
+          <p class="fatto-msg" id="fatto-msg"></p>
+        </div>
+        <footer class="piede">
+          <button class="link-btn" id="cambia" type="button">Ho cambiato idea</button>
+        </footer>
+      </div>
+
+      <button class="richiudi" id="richiudi" type="button" aria-label="Richiudi il biglietto" title="Richiudi il biglietto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v3.2h3.2"/></svg>
+      </button>
+    </section>
+
+    <!-- ── Copertina ─────────────────────────────────────── -->
+    <div class="copertina" id="copertina" role="button" tabindex="0" aria-label="Apri il biglietto">
+      <div class="fronte">
+        <img src="img/copertina.jpg" alt="Tre gatti decorano l'albero di Natale" draggable="false">
+      </div>
+      <p class="invito" id="invito" aria-hidden="true">
+        <span class="invito-freccia"></span>
+        <span class="invito-testo" id="invito-testo"></span>
+      </p>
+    </div>
+
+    <canvas id="scoppio" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- Conferma scelta -->
+  <dialog class="foglio" id="conferma">
+    <form method="dialog" class="foglio-box">
+      <img class="foglio-img" id="conferma-img" alt="">
+      <h2 class="foglio-titolo" id="conferma-titolo"></h2>
+      <p class="foglio-testo" id="conferma-testo"></p>
+      <p class="foglio-errore" id="conferma-errore" hidden></p>
+      <div class="foglio-azioni">
+        <button class="btn btn-secondario" value="annulla" type="submit">Ci penso ancora</button>
+        <button class="btn btn-primario" id="conferma-ok" value="ok" type="button">Sì, scelgo questo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="greca.js"></script>
+  <script src="effetti.js"></script>
+  <script src="aperture.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
