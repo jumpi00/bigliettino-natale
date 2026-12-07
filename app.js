@@ -23,7 +23,10 @@
   const daUrl = parametri.get("apertura");
   const modo = A[daUrl] ? daUrl : (A[C.apertura] ? C.apertura : "pagina");
   biglietto.dataset.apertura = modo;
-  $("#invito-testo").textContent = A[modo].invito;
+  // con il mouse si clicca e si usano le frecce, non si tocca né si scorre
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  $("#invito-testo").textContent = mouse ? A[modo].invito.replace(/^Tocca/, "Clicca") : A[modo].invito;
+  if (mouse) $("#scorri").textContent = "Cliccate sui pallini per vedere l’altra";
   if (A[modo].freccia) $("#invito").dataset.freccia = A[modo].freccia;
 
   // ── Copertina: il disegno non deve finire sotto le scritte ──
