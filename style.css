@@ -465,7 +465,28 @@ html, body {
   color: var(--rosso-scuro);
   text-wrap: balance;
 }
-.cop-da { margin-top: 2px; }
+.cop-per {
+  margin: 4px 0 0;
+  font-family: var(--mano);
+  font-size: clamp(30px, 8.4vw, 46px);
+  line-height: 1;
+}
+/* firma in basso, sopra l'invito ad aprire */
+.cop-da {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--sotto) + 78px);
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(15px, 4.2vw, 19px);
+  letter-spacing: .02em;
+  color: #f6e7c8;
+  pointer-events: none;
+}
 .fatto-nome:empty { display: none; }
 
 /* ── Carosello ── */
@@ -819,4 +840,10 @@ html:not(.kabel):not(.cooper) .saluto { font-size: clamp(28px, 7.6vw, 40px); }
 html:not(.kabel):not(.cooper) .cop-firma { font-weight: 500; letter-spacing: .02em; }
 @media (min-aspect-ratio: 3/5) {
   html:not(.kabel):not(.cooper) .cop-titolo { font-size: clamp(46px, 10svh, 88px); }
+}
+
+/* schermi orizzontali: gatti un po' più piccoli per far stare la firma sotto */
+@media (min-aspect-ratio: 1/1) {
+  .fronte img { top: 55%; width: min(118vw, calc(64svh * .8238), 900px); }
+  .cop-da { bottom: calc(var(--sotto) + 54px); }
 }
