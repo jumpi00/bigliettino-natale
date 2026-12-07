@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ingressi della greca</title>
-  <link rel="stylesheet" href="font/font.css?v=20261207f">
+  <link rel="stylesheet" href="font/font.css?v=20261207h">
   <style>
     :root {
       --rosso: #a8322d;
@@ -211,8 +211,12 @@
     }
 
     /* 8 · Respiro: tutta insieme, da sfocata a nitida */
-    [data-modo="respiro"] .greca .mano { transform-box: view-box; transform-origin: 50% 50%; }
-    [data-modo="respiro"].via .greca .mano { animation: respira 1.6s cubic-bezier(.2, .7, .2, 1) .2s both; }
+    [data-modo="respiro"] .greca .mano, [data-modo="lucine"] .greca .mano { transform-box: view-box; transform-origin: 50% 50%; }
+    [data-modo="respiro"].via .greca .mano, [data-modo="lucine"].via .greca .mano { animation: respira 1.6s cubic-bezier(.2, .7, .2, 1) .2s both; }
+
+    /* lucine */
+    .greca .luce { fill: #e9b850; opacity: 0; transition: opacity .7s ease-in-out; filter: drop-shadow(0 0 3px rgba(247, 210, 120, .95)); }
+    .greca .luce.accesa { opacity: 1; }
     @keyframes respira {
       from { opacity: 0; transform: scale(1.06); filter: blur(6px); }
       to   { opacity: 1; transform: none; filter: blur(0); }
@@ -230,25 +234,26 @@
 <body>
   <header>
     <h1>Ingressi della greca</h1>
-    <p>Otto modi in cui la cornice può comparire quando si apre il biglietto. Tocca un riquadro, o "Rivedi", per ripeterlo.</p>
+    <p>Nove modi in cui la cornice può comparire quando si apre il biglietto. Tocca un riquadro, o "Rivedi", per ripeterlo.</p>
     <button class="tutte" id="tutte" type="button">Rivedi tutte</button>
   </header>
 
   <main class="griglia" id="griglia"></main>
 
-  <script src="greca-mano.js?v=20261207f"></script>
-  <script src="greca.js?v=20261207f"></script>
+  <script src="greca-mano.js?v=20261207h"></script>
+  <script src="greca.js?v=20261207h"></script>
   <script>
   (() => {
     const MODI = [
-      { k: "penna",  n: "Penna", attuale: true, t: "La cornice si disegna con un unico tratto, in senso orario, partendo dall'angolo in alto a sinistra." },
+      { k: "penna",  n: "Penna", t: "La cornice si disegna con un unico tratto, in senso orario, partendo dall'angolo in alto a sinistra." },
       { k: "duemani", n: "Due mani", t: "Parte dall'angolo in alto a sinistra e corre nei due sensi insieme, fino a richiudersi in basso a destra." },
       { k: "brilla", n: "Si accende", t: "Si disegna in oro, poi si scalda fino al rosso con un piccolo bagliore, come lucine che si accendono." },
       { k: "uno",    n: "Uno alla volta", t: "Stelle e alberelli sbocciano uno dopo l'altro in senso orario, con un piccolo scatto elastico." },
       { k: "appesa", n: "Ghirlanda appesa", t: "I pezzi scendono dall'alto e rimbalzano appena, come addobbi appesi: prima sopra, poi i lati, poi sotto." },
       { k: "neve",   n: "Si posa come neve", t: "I pezzi arrivano in ordine sparso, sfocati e leggeri, e si posano al loro posto. Si lega all'apertura neve." },
       { k: "sipario", n: "Sipario", t: "Ogni lato entra dal suo bordo dello schermo e si incastra con gli altri: sopra, sotto, poi i fianchi." },
-      { k: "respiro", n: "Respiro", t: "Tutta la cornice compare insieme, da sfocata e appena più grande a nitida. La più calma." }
+      { k: "respiro", n: "Respiro", t: "Tutta la cornice compare insieme, da sfocata e appena più grande a nitida. La più calma." },
+      { k: "lucine", n: "Respiro + lucine", attuale: true, t: "Entra come Respiro; poi stelle e alberelli si accendono d'oro uno alla volta, a caso, e si rispengono. Continua finché il biglietto è aperto." }
     ];
 
     const griglia = document.getElementById("griglia");
@@ -283,11 +288,13 @@
       const maschera = svg.querySelector(".rivela");
       const pezzi = ["uno", "appesa", "neve", "sipario"].includes(modo);
 
-      if (pezzi || modo === "respiro") g.removeAttribute("mask");
+      if (pezzi || modo === "respiro" || modo === "lucine") g.removeAttribute("mask");
+      if (schermo._spegni) { schermo._spegni(); schermo._spegni = null; }
+      if (modo === "lucine") setTimeout(() => { schermo._spegni = Greca.accendiLuci(svg); }, 1700);
       if (pezzi) preparaPezzi(svg, g, modo);
 
       if (modo === "brilla") schermo.style.setProperty("--dc", "2.4s");
-      if (modo === "respiro") schermo.style.setProperty("--dc", "1s");
+      if (modo === "respiro" || modo === "lucine") schermo.style.setProperty("--dc", "1s");
       if (modo === "neve") schermo.style.setProperty("--dc", "1.6s");
 
       void schermo.offsetWidth;                 // fa ripartire le transizioni

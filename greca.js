@@ -138,9 +138,16 @@
     };
     const mappa = (k, p) => [p[0] * s + ang[k].tx, p[1] * s + ang[k].ty];
     const m = (a, b, c, d, e, f) => `matrix(${[a, b, c, d, e, f].map((v) => +v.toFixed(4)).join(" ")})`;
-    let pezzi = "";
+    const pref = "g" + (++conta);
+    let pezzi = "", np = 0;
+    const luci = [];   // ornamenti (stelle, alberelli) di ogni pezzo, già nella posizione finale
+    const pezzo = (u, a, b, c, d, e, f) => {
+      const id = `${pref}-p${np++}`;
+      pezzi += `<path id="${id}" transform="${m(a, b, c, d, e, f)}" d="${u.d}"/>`;
+      if (u.o && u.o.length) luci.push({ id, o: u.o.map(([x, y, r]) => [a * x + c * y + e, b * x + d * y + f, r * Math.max(Math.abs(a), Math.abs(d))]) });
+    };
 
-    for (const k in ang) pezzi += `<path transform="${m(s, 0, 0, s, ang[k].tx, ang[k].ty)}" d="${A[k].d}"/>`;
+    for (const k in ang) pezzo(A[k], s, 0, 0, s, ang[k].tx, ang[k].ty);
 
     // sceglie quanti pezzi entrano e in che ordine (ciclico, partendo da "via")
     const scegli = (unita, lungo, via, oriz) => {
@@ -164,7 +171,7 @@
         const [xl, yl] = u.a, [xr, yr] = u.b;
         const a = Wt / (xr - xl);
         const k = ((Yr - Yl) - s * (yr - yl)) / (xr - xl);
-        pezzi += `<path transform="${m(a, k, 0, s, Xl - a * xl, Yl - s * yl - k * xl)}" d="${u.d}"/>`;
+        pezzo(u, a, k, 0, s, Xl - a * xl, Yl - s * yl - k * xl);
         punti.push([Xr, Yr]);
         X = Xr;
       }
@@ -180,7 +187,7 @@
         const [xa, ya] = u.a, [xb, yb] = u.b;
         const a = Ht / (yb - ya);
         const k = ((Xb - Xa) - s * (xb - xa)) / (yb - ya);
-        pezzi += `<path transform="${m(s, 0, k, a, Xa - s * xa - k * ya, Ya - a * ya)}" d="${u.d}"/>`;
+        pezzo(u, s, 0, k, a, Xa - s * xa - k * ya, Ya - a * ya);
         punti.push([Xb, Yb]);
         Y = Yb;
       }
@@ -203,12 +210,17 @@
     const sx = punti.splice(nSx).reverse();
     punti.push(mappa("gs", A.gs.v), ...sx, mappa("ss", A.ss.v), c("ss"));
 
-    const id = "rivela-" + (++conta);
+    const id = pref + "-rivela";
+    // lucine: copia dorata del pezzo, ritagliata intorno ai suoi ornamenti
+    const lucine = luci.map((l, i) =>
+      `<clipPath id="${pref}-c${i}">${l.o.map(([x, y, r]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.72).toFixed(1)}"/>`).join("")}</clipPath>` +
+      `<use class="luce" href="#${l.id}" clip-path="url(#${pref}-c${i})"/>`).join("");
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.innerHTML =
       `<mask id="${id}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${w + 100}" height="${h + 100}">` +
       `<path class="rivela" pathLength="1" fill="none" stroke="#fff" stroke-width="${(150 * s).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" d="${polilinea(punti)}"/></mask>` +
-      `<g class="mano" mask="url(#${id})" fill="currentColor" fill-rule="evenodd">${pezzi}</g>`;
+      `<g class="mano" mask="url(#${id})" fill="currentColor" fill-rule="evenodd">${pezzi}</g>` +
+      `<g class="luci" fill-rule="evenodd">${lucine}</g>`;
   }
 
   function disegna(svg) {
@@ -222,6 +234,22 @@
     new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => disegna(svg), 80); }).observe(svg);
   }
 
+  // ── Lucine: ogni tanto un ornamento a caso si accende d'oro e si rispegne ──
+  function accendiLuci(svg, { ogni = 520, durata = 1500 } = {}) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+    let ultimo = null;
+    const t = setInterval(() => {
+      const tutte = [...svg.querySelectorAll(".luce:not(.accesa)")];
+      if (!tutte.length) return;
+      let l = tutte[Math.floor(Math.random() * tutte.length)];
+      if (l.getAttribute("href") === ultimo && tutte.length > 1) l = tutte[(tutte.indexOf(l) + 1) % tutte.length];
+      ultimo = l.getAttribute("href");
+      l.classList.add("accesa");
+      setTimeout(() => l.classList.remove("accesa"), durata);
+    }, ogni);
+    return () => clearInterval(t);
+  }
+
   window.Mano = { semi, tremolio, polilinea, stella, alberello };
-  window.Greca = { disegna, monta: montaGreca };
+  window.Greca = { disegna, monta: montaGreca, accendiLuci };
 })();
