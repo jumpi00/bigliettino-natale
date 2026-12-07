@@ -841,7 +841,7 @@ html.cooper {
 
 /* Handsome ha l'occhio piccolo: un po' più grande */
 html:not(.kabel):not(.cooper) .cop-titolo { font-size: clamp(54px, 15vw, 88px); }
-html:not(.kabel):not(.cooper) .saluto { font-size: clamp(36px, 10vw, 54px); -webkit-text-stroke: .025em currentColor; paint-order: stroke fill; }
+html:not(.kabel):not(.cooper) .saluto { font-size: clamp(36px, 10vw, 54px); -webkit-text-stroke: .008em currentColor; }
 html:not(.kabel):not(.cooper) .cop-firma { font-weight: 500; letter-spacing: .02em; }
 @media (min-aspect-ratio: 3/5) {
   html:not(.kabel):not(.cooper) .cop-titolo { font-size: clamp(46px, 10svh, 88px); }
