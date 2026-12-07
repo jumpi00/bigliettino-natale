@@ -474,7 +474,7 @@ html, body {
 .cop-per {
   margin: 4px 0 0;
   font-family: var(--mano);
-  font-size: clamp(30px, 8.4vw, 46px);
+  font-size: clamp(40px, 11.5vw, 62px);
   line-height: 1;
 }
 /* firma in basso, sopra l'invito ad aprire */
@@ -523,7 +523,7 @@ html, body {
   position: relative;
   display: block;
   min-height: 0;
-  padding: 6% 15%; /* macchinette un po' più piccole */
+  padding: 2% 4%;
   -webkit-touch-callout: none;
 }
 .slide-foto img {
@@ -570,7 +570,10 @@ html, body {
 .slide-info .link-btn { margin-top: 2px; color: var(--rosso); }
 .slide-info .btn {
   margin-top: 10px;
-  width: min(320px, 100%);
+  width: auto;
+  min-height: 44px;
+  padding: 0 28px;
+  font-size: 15px;
 }
 
 /* animazione d'ingresso dei regali */
