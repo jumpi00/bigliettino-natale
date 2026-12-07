@@ -517,6 +517,7 @@ html, body {
   position: relative;
   display: block;
   min-height: 0;
+  padding: 6% 15%; /* macchinette un po' più piccole */
   -webkit-touch-callout: none;
 }
 .slide-foto img {
@@ -569,17 +570,12 @@ html, body {
 /* animazione d'ingresso dei regali */
 .slide { opacity: 0; }
 .biglietto[data-stato="aperto"] .slide {
-  animation: entra .8s var(--molla) .45s both, spinta 1.3s var(--curva) 1.9s 1 both;
+  animation: entra .8s var(--molla) .45s both;
 }
 @keyframes entra {
   0%   { opacity: 0; transform: translateY(30px) scale(.88); }
   60%  { opacity: 1; }
   100% { opacity: 1; transform: none; }
-}
-/* piccola spinta che fa intravedere il regalo successivo */
-@keyframes spinta {
-  0%, 100% { transform: none; }
-  45%      { transform: translateX(-64px); }
 }
 .biglietto[data-stato="aperto"] .carosello.toccato .slide { animation: none; opacity: 1; }
 
@@ -689,7 +685,7 @@ html, body {
 .fatto-foto {
   display: block;
   min-height: 0;
-  padding: 18px calc(var(--gs, .55) * 95px + 20px) 0;
+  padding: 8% calc(var(--gs, .55) * 95px + 15%) 4%;
 }
 .fatto-foto img {
   width: 100%;

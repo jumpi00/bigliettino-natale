@@ -32,14 +32,12 @@
   });
 
   // ── Carosello dei regali ───────────────────────────────
-  const freccia = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   carosello.innerHTML = C.regali.map((r, i) => `
     <article class="slide" id="slide-${r.id}" role="group" aria-roledescription="regalo"
              aria-label="${i + 1} di ${C.regali.length}: ${r.nome}">
       <a class="slide-foto" href="${r.link}" target="_blank" rel="noopener"
          aria-label="Scopri ${r.nome} (si apre in una nuova scheda)">
         <img src="${r.foto}" alt="${r.nome}, ${r.variante}" draggable="false">
-        <span class="slide-lente" aria-hidden="true">${freccia}</span>
       </a>
       <div class="slide-info">
         <a class="link-btn" href="${r.link}" target="_blank" rel="noopener">Scopri di più</a>
