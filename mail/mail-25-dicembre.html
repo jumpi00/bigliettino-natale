@@ -1,86 +1,30 @@
 <!DOCTYPE html>
-<html lang="it" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="x-apple-disable-message-reformatting">
-  <meta name="color-scheme" content="light only">
-  <meta name="supported-color-schemes" content="light">
-  <title>Un biglietto per voi</title>
-  <style>
-    /* Chevin come sul biglietto: Apple Mail e iPhone la mostrano, Gmail usa il carattere di riserva */
-    @font-face { font-family: "Chevin"; src: url("https://jumpi00.github.io/bigliettino-natale/font/chevin-medium.woff2") format("woff2"); font-weight: 400 500; }
-    @font-face { font-family: "Chevin"; src: url("https://jumpi00.github.io/bigliettino-natale/font/chevin-demibold.woff2") format("woff2"); font-weight: 600 700; }
-    body { margin: 0; padding: 0; }
-    a { color: #a8322d; }
-    @media (max-width: 480px) {
-      .contenuto { padding: 28px 22px 8px !important; }
-      .testo { font-size: 17px !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un biglietto per voi</title>
 </head>
-<body style="margin:0; padding:0; background-color:#7d2420;">
+<body style="margin:0; padding:24px 12px; background-color:#ffffff;">
 
-  <!-- anteprima che si legge nella lista delle mail -->
-  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#7d2420;">
-    Quest’anno il biglietto di Natale è un po’ diverso. Apritelo!&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;
-  </div>
+<!-- Da copiare: apri questo file nel browser, ⌘A, ⌘C e incolla nella mail -->
+<div style="max-width:480px; margin:0 auto; padding:36px 28px 30px; background-color:#f4ead8; border-radius:18px; text-align:center; font-family:Chevin, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#2b2220;">
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#7d2420;">
-    <tr>
-      <td align="center" style="padding:28px 12px 36px;">
+  <p style="margin:0 0 18px; font-family:Handsome, 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', cursive; font-size:38px; line-height:1.2; color:#a8322d;">Mamma e papà,</p>
 
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px; background-color:#f4ead8; border-radius:18px; overflow:hidden;">
+  <p style="margin:0 0 12px; font-size:18px; line-height:1.5; color:#2b2220;">quest’anno il biglietto di Natale non sta in una busta: sta qui dentro.</p>
 
-          <!-- messaggio -->
-          <tr>
-            <td class="contenuto" align="center" style="padding:40px 40px 8px; font-family:Chevin, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#2b2220;">
-              <img class="saluto" src="https://jumpi00.github.io/bigliettino-natale/mail/mail-saluto.png" width="280" alt="Mamma e papà," style="display:block; margin:0 auto 14px; width:280px; max-width:100%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:30px; color:#a8322d;">
-              <p class="testo" style="margin:0 0 12px; font-size:18px; line-height:1.5; color:#2b2220;">
-                quest’anno il biglietto di Natale non sta in una busta: sta qui dentro.
-              </p>
-              <p class="testo" style="margin:0; font-size:18px; line-height:1.5; color:#2b2220;">
-                Apritelo insieme, con calma. Dentro c’è anche una sorpresa.
-              </p>
-            </td>
-          </tr>
+  <p style="margin:0 0 28px; font-size:18px; line-height:1.5; color:#2b2220;">Apritelo insieme, con calma. Dentro c’è anche una sorpresa.</p>
 
-          <!-- pulsante -->
-          <tr>
-            <td align="center" style="padding:28px 24px 8px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td align="center" bgcolor="#a8322d" style="border-radius:999px;">
-                    <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="https://jumpi00.github.io/bigliettino-natale/" style="height:54px;v-text-anchor:middle;width:260px;" arcsize="50%" stroke="f" fillcolor="#a8322d"><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:18px;font-weight:bold;">Apri il biglietto</center></v:roundrect><![endif]-->
-                    <!--[if !mso]><!-->
-                    <a href="https://jumpi00.github.io/bigliettino-natale/" target="_blank" style="display:inline-block; padding:16px 40px; font-family:Chevin, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:18px; font-weight:600; line-height:22px; color:#ffffff; text-decoration:none; border-radius:999px; background-color:#a8322d;">Apri il biglietto</a>
-                    <!--<![endif]-->
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
+  <p style="margin:0 0 30px;"><a href="https://jumpi00.github.io/bigliettino-natale/" target="_blank" style="display:inline-block; padding:15px 38px; background-color:#a8322d; color:#ffffff; font-size:18px; font-weight:bold; text-decoration:none; border-radius:999px;">Apri il biglietto</a></p>
 
-          <!-- firma -->
-          <tr>
-            <td align="center" style="padding:28px 40px 34px; font-family:Chevin, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#2b2220;">
-              <p style="margin:0 0 4px; font-size:17px; line-height:1.5;">Buon Natale, con tanto affetto</p>
-              <img src="https://jumpi00.github.io/bigliettino-natale/mail/mail-firma.png" width="190" alt="Giampi e Ele" style="display:block; margin:4px auto 0; width:190px; max-width:100%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:24px; color:#a8322d;">
-            </td>
-          </tr>
+  <p style="margin:0 0 4px; font-size:17px; line-height:1.5; color:#2b2220;">Buon Natale, con tanto affetto</p>
 
-          <!-- link di riserva -->
-          <tr>
-            <td align="center" style="padding:16px 32px 22px; border-top:1px solid #d9c9ab; font-family:Chevin, -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size:13px; line-height:1.5; color:#6b5a50;">
-              Se il pulsante non si apre, toccate qui:<br>
-              <a href="https://jumpi00.github.io/bigliettino-natale/" target="_blank" style="color:#a8322d; text-decoration:underline;">jumpi00.github.io/bigliettino-natale</a>
-            </td>
-          </tr>
+  <p style="margin:0 0 26px; font-family:Handsome, 'Snell Roundhand', 'Segoe Script', 'Brush Script MT', cursive; font-size:30px; line-height:1.3; color:#a8322d;">Giampi e Ele</p>
 
-        </table>
+  <p style="margin:0; padding-top:16px; border-top:1px solid #d9c9ab; font-size:13px; line-height:1.5; color:#6b5a50;">Se il pulsante non si apre:<br><a href="https://jumpi00.github.io/bigliettino-natale/" target="_blank" style="color:#a8322d;">jumpi00.github.io/bigliettino-natale</a></p>
 
-      </td>
-    </tr>
-  </table>
+</div>
+
 </body>
 </html>
